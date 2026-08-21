@@ -1,0 +1,198 @@
+{% extends "expenses/base.html" %}
+
+
+{% block title %}
+My Expenses
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header">
+
+    <h1>
+        My Expenses
+    </h1>
+
+    <a
+        href="{% url 'expense-create' %}"
+        class="button"
+    >
+        + Add Expense
+    </a>
+
+</div>
+
+
+<div class="summary-card">
+
+    <h3>
+        This Month's Total
+    </h3>
+
+    <p>
+        Rs. {{ monthly_total|floatformat:2 }}
+    </p>
+
+</div>
+
+
+<h2>
+    Filter Expenses
+</h2>
+
+
+<form
+    method="get"
+    class="filter-form"
+>
+
+    <div>
+
+        <label>
+            Category
+        </label>
+
+        <select name="category">
+
+            <option value="">
+                All Categories
+            </option>
+
+            {% for value, label in categories %}
+
+                <option
+                    value="{{ value }}"
+                    {% if request.GET.category == value %}
+                    selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <div>
+
+        <label>
+            Start Date
+        </label>
+
+        <input
+            type="date"
+            name="start_date"
+            value="{{ request.GET.start_date }}"
+        >
+
+    </div>
+
+
+    <div>
+
+        <label>
+            End Date
+        </label>
+
+        <input
+            type="date"
+            name="end_date"
+            value="{{ request.GET.end_date }}"
+        >
+
+    </div>
+
+
+    <button type="submit">
+        Filter
+    </button>
+
+    <a
+        href="{% url 'expense-list' %}"
+        class="button secondary"
+    >
+        Clear
+    </a>
+
+</form>
+
+
+{% if expenses %}
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for expense in expenses %}
+
+        <tr>
+
+            <td>
+                {{ expense.title }}
+            </td>
+
+            <td>
+                Rs. {{ expense.amount }}
+            </td>
+
+            <td>
+                {{ expense.category }}
+            </td>
+
+            <td>
+                {{ expense.date }}
+            </td>
+
+            <td>
+
+                <a
+                    href="{% url 'expense-update' expense.pk %}"
+                >
+                    Edit
+                </a>
+
+                |
+
+                <a
+                    href="{% url 'expense-delete' expense.pk %}"
+                    class="delete-link"
+                >
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<p>
+    No expenses found.
+</p>
+
+{% endif %}
+
+
+{% endblock %}

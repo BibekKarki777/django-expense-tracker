@@ -1,0 +1,48 @@
+{% extends "expenses/base.html" %}
+
+
+{% block title %}
+
+{% if object %}
+Edit Expense
+{% else %}
+Add Expense
+{% endif %}
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+
+    {% if object %}
+        Edit Expense
+    {% else %}
+        Add Expense
+    {% endif %}
+
+</h1>
+
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Save Expense
+    </button>
+
+    <a
+        href="{% url 'expense-list' %}"
+        class="button secondary"
+    >
+        Cancel
+    </a>
+
+</form>
+
+
+{% endblock %}

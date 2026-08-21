@@ -1,0 +1,43 @@
+{% extends "expenses/base.html" %}
+
+
+{% block title %}
+Delete Expense
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    Delete Expense
+</h1>
+
+
+<p>
+    Are you sure you want to delete
+    <strong>{{ object.title }}</strong>?
+</p>
+
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button
+        type="submit"
+        class="danger-button"
+    >
+        Yes, Delete
+    </button>
+
+    <a
+        href="{% url 'expense-list' %}"
+        class="button secondary"
+    >
+        Cancel
+    </a>
+
+</form>
+
+
+{% endblock %}
