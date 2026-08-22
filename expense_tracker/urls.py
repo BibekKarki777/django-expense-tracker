@@ -23,9 +23,12 @@ from django.contrib.auth.views import (
 from django.views.generic import RedirectView
 from expenses.views import RegisterView
 
-
+# Main URL configuration for the project.
 urlpatterns = [
+    # Django administration panel.
     path('admin/', admin.site.urls),
+
+    # Redirect the home page to the expense list.
     path(
             "",
             RedirectView.as_view(
@@ -34,11 +37,13 @@ urlpatterns = [
             ),
         ),
 
+    # Include all expense-related URLs.
     path(
             "expenses/",
             include("expenses.urls"),
         ),
 
+    # Login page using Django's built-in LoginView.
     path(
             "accounts/login/",
             LoginView.as_view(
@@ -47,12 +52,14 @@ urlpatterns = [
             name="login",
         ),
 
+    # Logout the currently authenticated user.
     path(
         "accounts/logout/",
         LogoutView.as_view(),
         name="logout",
     ),
 
+    # Registration page for creating a new user account.
     path(
         "accounts/register/",
         RegisterView.as_view(),

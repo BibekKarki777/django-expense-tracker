@@ -5,12 +5,13 @@ from django.contrib.auth.forms import UserCreationForm
 
 from .models import Expense, User
 
-
+# Form used to create and update expense records.
 class ExpenseForm(forms.ModelForm):
 
     class Meta:
         model = Expense
 
+        # The user field is excluded because it is assigned automatically to the currently logged-in user.
         fields = [
             "title",
             "amount",
@@ -18,12 +19,14 @@ class ExpenseForm(forms.ModelForm):
             "date",
         ]
 
+        # Display the date field using the browser's date picker.
         widgets = {
             "date": forms.DateInput(
                 attrs={"type": "date"}
             ),
         }
 
+    # Ensure the expense title is not empty or only whitespace.
     def clean_title(self):
         title = self.cleaned_data.get("title", "").strip()
 
@@ -34,6 +37,7 @@ class ExpenseForm(forms.ModelForm):
 
         return title
 
+    # Ensure the expense amount is provided and greater than zero.
     def clean_amount(self):
         amount = self.cleaned_data.get("amount")
 
@@ -49,7 +53,7 @@ class ExpenseForm(forms.ModelForm):
 
         return amount
 
-
+# Registration form that uses the project's custom User model.
 class CustomUserCreationForm(UserCreationForm):
 
     class Meta:

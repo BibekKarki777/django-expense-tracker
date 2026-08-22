@@ -127,8 +127,14 @@ MAILERS = {
     },
 }
 
+# Use the custom User model defined in the expenses app.
 AUTH_USER_MODEL = "expenses.User"
 
+# Redirect unauthenticated users to the login page.
 LOGIN_URL = "login"
+
+# Redirect users to the expense list after successful login.
 LOGIN_REDIRECT_URL = "expense-list"
+
+# Redirect users to the login page after logout.
 LOGOUT_REDIRECT_URL = "login"
